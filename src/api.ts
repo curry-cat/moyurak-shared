@@ -1,0 +1,253 @@
+import type {
+  ControllerKind,
+  FileType,
+  GameStatus,
+  ListSort,
+  PackageType,
+  SessionStatus,
+  VersionStatus,
+} from './constants';
+import type { ControllerSpec } from './controller-spec';
+import type { ErrorCode } from './errors';
+
+/**
+ * REST 주소와 응답 모양. 서버와 화면이 같은 정의를 쓴다.
+ * 필드 이름은 camelCase 이고 DB 컬럼명과 별개다(docs/api.md).
+ */
+
+export const API_PATH = {
+  HOME: '/v1/home',
+  CATEGORIES: '/v1/categories',
+  GAMES: '/v1/games',
+  game: (gameIdx: string) => `/v1/games/${gameIdx}`,
+  SESSIONS: '/v1/sessions',
+  session: (sessionIdx: string) => `/v1/sessions/${sessionIdx}`,
+  sessionClose: (sessionIdx: string) => `/v1/sessions/${sessionIdx}/close`,
+  pair: (pairCode: string) => `/v1/pairs/${pairCode}`,
+  WS: '/v1/ws',
+
+  ADMIN_LOGIN: '/v1/admin/auth/login',
+  ADMIN_LOGOUT: '/v1/admin/auth/logout',
+  ADMIN_ME: '/v1/admin/auth/me',
+  ADMIN_GAMES: '/v1/admin/games',
+  adminGame: (gameIdx: string) => `/v1/admin/games/${gameIdx}`,
+  adminGamePublish: (gameIdx: string) => `/v1/admin/games/${gameIdx}/publish`,
+  adminGameUnpublish: (gameIdx: string) => `/v1/admin/games/${gameIdx}/unpublish`,
+  adminGameFiles: (gameIdx: string) => `/v1/admin/games/${gameIdx}/files`,
+  adminFile: (fileIdx: string) => `/v1/admin/files/${fileIdx}`,
+  ADMIN_UPLOADS: '/v1/admin/uploads',
+  adminVersion: (versionIdx: string) => `/v1/admin/versions/${versionIdx}`,
+  adminVersionConfirm: (versionIdx: string) => `/v1/admin/versions/${versionIdx}/confirm`,
+  adminVersionActivate: (versionIdx: string) => `/v1/admin/versions/${versionIdx}/activate`,
+  adminVersionReject: (versionIdx: string) => `/v1/admin/versions/${versionIdx}/reject`,
+  ADMIN_CATEGORIES: '/v1/admin/categories',
+  adminCategory: (categoryIdx: string) => `/v1/admin/categories/${categoryIdx}`,
+  ADMIN_SESSIONS: '/v1/admin/sessions',
+  adminSession: (sessionIdx: string) => `/v1/admin/sessions/${sessionIdx}`,
+} as const;
+
+/** 쿼리 문자열 이름 */
+export const QUERY_KEY = {
+  CATEGORY: 'category',
+  KEYWORD: 'q',
+  PLAYERS: 'players',
+  CONTROLLER: 'controller',
+  SORT: 'sort',
+  LIMIT: 'limit',
+  CURSOR: 'cursor',
+  STATUS: 'status',
+} as const;
+
+// ── 공통 ────────────────────────────────────────────────
+
+export interface ListResponse<T> {
+  items: T[];
+  nextCursor: string | null;
+}
+
+export interface CategoryItem {
+  categoryIdx: string;
+  slug: string;
+  name: string;
+  desc: string | null;
+  sort: number;
+  isActive: boolean;
+}
+
+export interface CategoryBrief {
+  slug: string;
+  name: string;
+}
+
+// ── 공개 ────────────────────────────────────────────────
+
+/** 목록 카드 */
+export interface GameCard {
+  gameIdx: string;
+  shortUrl: string;
+  title: string;
+  summary: string | null;
+  categories: CategoryBrief[];
+  players: { min: number; max: number };
+  controllerKind: ControllerKind | null;
+  thumbnailUrl: string | null;
+  featured: boolean;
+}
+
+/** 상세 */
+export interface GameDetail extends GameCard {
+  description: string | null;
+  screenshots: string[];
+  controllerSpec: ControllerSpec | null;
+  playUrl: string;
+}
+
+export interface HomeResponse {
+  featured: GameCard[];
+  latest: GameCard[];
+  categories: CategoryItem[];
+}
+
+export interface GameListQuery {
+  category?: string;
+  q?: string;
+  players?: number;
+  controller?: ControllerKind;
+  sort?: ListSort;
+  limit?: number;
+  cursor?: string;
+}
+
+/** 접속 만들기 요청·응답 */
+export interface CreateSessionRequest {
+  gameShortUrl: string;
+}
+export interface CreateSessionResponse {
+  sessionIdx: string;
+  pairCode: string;
+  hostToken: string;
+  wsUrl: string;
+  joinUrl: string;
+  game: { title: string; entryUrl: string; sandbox: string };
+  controllerSpec: ControllerSpec;
+  maxPlayers: number;
+  expiresAt: string;
+}
+
+/** 폰이 읽는 접속 정보 */
+export interface PairInfo {
+  pairCode: string;
+  status: SessionStatus;
+  locked: boolean;
+  slotsTaken: number;
+  maxPlayers: number;
+  game: { title: string };
+  controllerSpec: ControllerSpec;
+  wsUrl: string;
+}
+
+// ── 관리자 ──────────────────────────────────────────────
+
+export interface AdminMe {
+  accountIdx: string;
+  userId: string;
+  role: string;
+}
+
+export interface LoginRequest {
+  userId: string;
+  password: string;
+}
+
+export interface AdminGameRow {
+  gameIdx: string;
+  shortUrl: string;
+  title: string;
+  status: GameStatus;
+  categories: CategoryBrief[];
+  activeVersionNo: number | null;
+  thumbnailUrl: string | null;
+  regDt: string;
+}
+
+export interface AdminFile {
+  fileIdx: string;
+  fileType: FileType;
+  fileName: string;
+  url: string;
+  sort: number;
+}
+
+export interface AdminVersion {
+  versionIdx: string;
+  gameIdx: string;
+  versionNo: number;
+  status: VersionStatus;
+  packageType: PackageType;
+  controllerSpec: ControllerSpec | null;
+  rejectNote: string | null;
+  regDt: string;
+  previewUrl: string;
+}
+
+export interface AdminGameDetail {
+  gameIdx: string;
+  shortUrl: string;
+  title: string;
+  summary: string | null;
+  description: string | null;
+  status: GameStatus;
+  featured: boolean;
+  categoryIdxList: string[];
+  versions: AdminVersion[];
+  files: AdminFile[];
+  playUrl: string;
+}
+
+export interface UploadResponse {
+  gameIdx: string;
+  versionIdx: string;
+  status: VersionStatus;
+  suggestedSpec: ControllerSpec;
+  entryUrl: string;
+}
+
+export interface ConfirmVersionRequest {
+  controllerSpec: ControllerSpec;
+  title: string;
+  summary: string;
+  description: string;
+  categoryIdxList: string[];
+}
+
+export interface PatchGameRequest {
+  title?: string;
+  summary?: string;
+  description?: string;
+  categoryIdxList?: string[];
+  featured?: boolean;
+}
+
+export interface CategoryWriteRequest {
+  slug: string;
+  name: string;
+  desc?: string;
+  sort?: number;
+  isActive?: boolean;
+}
+
+export interface AdminSessionRow {
+  sessionIdx: string;
+  pairCode: string;
+  gameTitle: string;
+  status: SessionStatus;
+  playerCount: number;
+  startedAt: string | null;
+  regDt: string;
+}
+
+/** 업로드 검증 위반 하나 */
+export interface UploadViolation {
+  code: ErrorCode;
+  path?: string;
+}
