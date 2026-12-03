@@ -23,8 +23,8 @@ moyurak 의 세 앱(middleware·front·admin)이 **같은 약속을 쓰게 하�
 
 ## 쓰는 법과 주의
 
-- 값 목록을 바꾸거나 오류 코드를 추가하면 서버와 두 화면이 같이 영향을 받는다. **고친 뒤 각 앱(middleware·front·admin)에서 `bun install --force`** 로 다시 받는다(`file:` 연결은 링크가 아니라 복사로 설치된다, 2026-12-03 확인).
+- 값 목록을 바꾸거나 오류 코드를 추가하면 서버와 두 화면이 같이 영향을 받는다. **고쳐 push 한 뒤 각 앱(middleware·front·admin)에서 `bun install --force`** 로 다시 받는다(앱들은 `github:curry-cat/moyurak-shared` 로 연결되고 링크가 아니라 복사로 설치된다. push 뒤 새 커밋을 받는지는 미확인).
 - 문자열·숫자를 앱 코드에 직접 쓰지 않고 여기 상수를 쓴다.
-- git 에 올린 뒤에는 앱들의 `package.json` 에서 `file:../moyurak-shared` 를 git 주소로 바꾼다.
+- 이 저장소는 **공개**여야 한다. private 이면 `bun install` 이 API 404 로 실패한다(2026-12-03 확인).
 
-갱신일 2026-12-03 · 기준 커밋 없음(git 저장소 미초기화)
+갱신일 2026-12-03 · 기준 커밋 65f5944
