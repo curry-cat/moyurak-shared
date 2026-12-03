@@ -18,7 +18,7 @@ moyurak 의 세 앱(middleware·front·admin)이 **같은 약속을 쓰게 하�
 | 하는 일 | 명령 |
 |---|---|
 | 설치 | `bun install` |
-| 테스트 | `bun run test` (12개) |
+| 테스트 | `bun run test` (22개) |
 | 타입 검사 | `bun run typecheck` |
 
 ## 쓰는 법과 주의
@@ -27,4 +27,4 @@ moyurak 의 세 앱(middleware·front·admin)이 **같은 약속을 쓰게 하�
 - 문자열·숫자를 앱 코드에 직접 쓰지 않고 여기 상수를 쓴다.
 - 이 저장소는 **공개**여야 한다. private 이면 `bun install` 이 API 404 로 실패한다(2026-12-03 확인).
 
-갱신일 2026-12-03 · 기준 커밋 65f5944
+갱신일 2026-12-03 · 기준 커밋 bc30fd4
