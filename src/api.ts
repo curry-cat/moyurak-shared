@@ -2,6 +2,8 @@ import type {
   ControllerKind,
   FileType,
   GameStatus,
+  InquiryStatus,
+  InquiryType,
   ListSort,
   PackageType,
   SessionStatus,
@@ -24,6 +26,8 @@ export const API_PATH = {
   session: (sessionIdx: string) => `/v1/sessions/${sessionIdx}`,
   sessionClose: (sessionIdx: string) => `/v1/sessions/${sessionIdx}/close`,
   pair: (pairCode: string) => `/v1/pairs/${pairCode}`,
+  SITE: '/v1/site',
+  INQUIRIES: '/v1/inquiries',
   WS: '/v1/ws',
 
   ADMIN_LOGIN: '/v1/admin/auth/login',
@@ -42,6 +46,9 @@ export const API_PATH = {
   adminVersionReject: (versionIdx: string) => `/v1/admin/versions/${versionIdx}/reject`,
   ADMIN_CATEGORIES: '/v1/admin/categories',
   adminCategory: (categoryIdx: string) => `/v1/admin/categories/${categoryIdx}`,
+  ADMIN_INQUIRIES: '/v1/admin/inquiries',
+  adminInquiry: (inquiryIdx: string) => `/v1/admin/inquiries/${inquiryIdx}`,
+  ADMIN_SITE: '/v1/admin/site',
   ADMIN_SESSIONS: '/v1/admin/sessions',
   adminSession: (sessionIdx: string) => `/v1/admin/sessions/${sessionIdx}`,
 } as const;
@@ -100,6 +107,51 @@ export interface GameDetail extends GameCard {
   screenshots: string[];
   controllerSpec: ControllerSpec | null;
   playUrl: string;
+}
+
+/** 제휴·행사 문의 (공개 접수) */
+export interface InquiryRequest {
+  name: string;
+  email: string;
+  org: string;
+  type: InquiryType;
+  message: string;
+}
+export interface InquiryCreated {
+  inquiryIdx: string;
+}
+
+/** 관리자가 보는 문의 */
+export interface AdminInquiry extends InquiryRequest {
+  inquiryIdx: string;
+  status: InquiryStatus;
+  memo: string | null;
+  createdAt: string;
+}
+export interface PatchInquiryRequest {
+  status?: InquiryStatus;
+  memo?: string;
+}
+
+/** 푸터에 보이는 기업 정보. 정해지지 않은 칸은 null */
+export interface CompanyInfo {
+  name: string | null;
+  ceo: string | null;
+  bizNo: string | null;
+  address: string | null;
+  contact: string | null;
+}
+
+/** 공개: 푸터 기업 정보와 홈 상단에 띄울 게임(없으면 null) */
+export interface SiteResponse {
+  company: CompanyInfo;
+  hero: GameCard | null;
+}
+
+/** 관리자: 사이트 설정. 저장은 통째로 바꾼다(PUT) */
+export interface AdminSite {
+  company: CompanyInfo;
+  heroGameIdx: string | null;
 }
 
 export interface HomeResponse {

@@ -217,6 +217,7 @@ export const RATE_LIMIT = {
   SESSION_CREATE: { LIMIT: 10, WINDOW_MS: 60_000 },
   PAIR_JOIN: { LIMIT: 30, WINDOW_MS: 60_000 },
   LOGIN: { LIMIT: 5, WINDOW_MS: 60_000 },
+  INQUIRY_CREATE: { LIMIT: 5, WINDOW_MS: 10 * 60_000 },
 } as const;
 
 /** 관리자 로그인 유지 시간과 쿠키 이름 */
@@ -232,7 +233,28 @@ export const TEXT_LIMIT = {
   CATEGORY_NAME: 30,
   USER_ID: 40,
   PASSWORD: 200,
+  /** 푸터 기업 정보 한 칸 */
+  COMPANY_FIELD: 100,
 } as const;
+
+/** 제휴·행사 문의 */
+export const INQUIRY_TYPE = { EVENT: 'event', PARTNER: 'partner', OTHER: 'other' } as const;
+export type InquiryType = ValueOf<typeof INQUIRY_TYPE>;
+
+export const INQUIRY_STATUS = { NEW: 'new', DOING: 'doing', DONE: 'done' } as const;
+export type InquiryStatus = ValueOf<typeof INQUIRY_STATUS>;
+
+export const INQUIRY_LIMIT = {
+  NAME_MAX: 50,
+  EMAIL_MAX: 200,
+  ORG_MAX: 100,
+  MESSAGE_MIN: 10,
+  MESSAGE_MAX: 1_000,
+  MEMO_MAX: 1_000,
+} as const;
+
+/** 이메일 모양 검사(느슨하게: 공백 없는 `글자@글자.글자`). 실제 배달 여부는 확인하지 않는다. */
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** 주소·필터용 영문 이름 규칙 */
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;

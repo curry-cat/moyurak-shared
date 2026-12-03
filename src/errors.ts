@@ -27,6 +27,7 @@ export const ERROR_CODE = {
   CATEGORY_NOT_FOUND: 'CATEGORY_NOT_FOUND',
   CATEGORY_DUPLICATED: 'CATEGORY_DUPLICATED',
   FILE_NOT_FOUND: 'FILE_NOT_FOUND',
+  INQUIRY_NOT_FOUND: 'INQUIRY_NOT_FOUND',
   // 업로드 검증 (api.md "업로드 검증 오류")
   ZIP_TOO_LARGE: 'ZIP_TOO_LARGE',
   UNZIPPED_TOO_LARGE: 'UNZIPPED_TOO_LARGE',
@@ -83,6 +84,7 @@ export const ERROR_DEFINITION: Record<ErrorCode, { status: number; message: stri
   CATEGORY_NOT_FOUND: { status: HTTP_STATUS.NOT_FOUND, message: '카테고리를 찾을 수 없어요.' },
   CATEGORY_DUPLICATED: { status: HTTP_STATUS.CONFLICT, message: '같은 주소 이름의 카테고리가 이미 있어요.' },
   FILE_NOT_FOUND: { status: HTTP_STATUS.NOT_FOUND, message: '파일을 찾을 수 없어요.' },
+  INQUIRY_NOT_FOUND: { status: HTTP_STATUS.NOT_FOUND, message: '문의를 찾을 수 없어요.' },
   ZIP_TOO_LARGE: { status: HTTP_STATUS.UNPROCESSABLE, message: '올린 파일이 너무 커요.' },
   UNZIPPED_TOO_LARGE: { status: HTTP_STATUS.UNPROCESSABLE, message: '압축을 풀면 너무 커요.' },
   TOO_MANY_FILES: { status: HTTP_STATUS.UNPROCESSABLE, message: '파일이 너무 많아요.' },
