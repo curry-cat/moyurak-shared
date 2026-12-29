@@ -233,8 +233,6 @@ export const TEXT_LIMIT = {
   CATEGORY_NAME: 30,
   USER_ID: 40,
   PASSWORD: 200,
-  /** 푸터 기업 정보 한 칸 */
-  COMPANY_FIELD: 100,
 } as const;
 
 /** 제휴·행사 문의 */

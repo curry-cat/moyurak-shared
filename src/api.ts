@@ -133,24 +133,13 @@ export interface PatchInquiryRequest {
   memo?: string;
 }
 
-/** 푸터에 보이는 기업 정보. 정해지지 않은 칸은 null */
-export interface CompanyInfo {
-  name: string | null;
-  ceo: string | null;
-  bizNo: string | null;
-  address: string | null;
-  contact: string | null;
-}
-
-/** 공개: 푸터 기업 정보와 홈 상단에 띄울 게임(없으면 null) */
+/** 공개: 홈 상단에 띄울 게임(없으면 null) */
 export interface SiteResponse {
-  company: CompanyInfo;
   hero: GameCard | null;
 }
 
 /** 관리자: 사이트 설정. 저장은 통째로 바꾼다(PUT) */
 export interface AdminSite {
-  company: CompanyInfo;
   heroGameIdx: string | null;
 }
 
