@@ -5,7 +5,11 @@ import type {
   InquiryStatus,
   InquiryType,
   ListSort,
+  NoticeType,
   PackageType,
+  ReviewCheckCode,
+  ReviewCheckLevel,
+  ReviewStatus,
   SessionStatus,
   VersionStatus,
 } from './constants';
@@ -44,6 +48,11 @@ export const API_PATH = {
   adminVersionConfirm: (versionIdx: string) => `/v1/admin/versions/${versionIdx}/confirm`,
   adminVersionActivate: (versionIdx: string) => `/v1/admin/versions/${versionIdx}/activate`,
   adminVersionReject: (versionIdx: string) => `/v1/admin/versions/${versionIdx}/reject`,
+  adminVersionApprove: (versionIdx: string) => `/v1/admin/versions/${versionIdx}/approve`,
+  ADMIN_REVIEWS: '/v1/admin/reviews',
+  ADMIN_REVIEW_RUN: '/v1/admin/reviews/run',
+  ADMIN_NOTICES: '/v1/admin/notices',
+  adminNoticeRead: (noticeIdx: string) => `/v1/admin/notices/${noticeIdx}/read`,
   ADMIN_CATEGORIES: '/v1/admin/categories',
   adminCategory: (categoryIdx: string) => `/v1/admin/categories/${categoryIdx}`,
   ADMIN_INQUIRIES: '/v1/admin/inquiries',
@@ -219,6 +228,54 @@ export interface AdminFile {
   sort: number;
 }
 
+/** 자동 심사 항목 하나 */
+export interface ReviewCheck {
+  code: ReviewCheckCode;
+  level: ReviewCheckLevel;
+  ok: boolean;
+  /** 사람이 읽는 설명(걸렸으면 어디서 무엇이 걸렸는지) */
+  message: string;
+}
+
+/** 버전의 자동 심사 결과와 승인 여부 */
+export interface AdminReview {
+  status: ReviewStatus;
+  checks: ReviewCheck[];
+  /** 올린 zip 의 SHA-256 */
+  fileHash: string | null;
+  /** 같은 파일을 가진 다른 게임(있으면) */
+  duplicateGameIdx: string | null;
+  checkedAt: string | null;
+  /** 최고관리자가 승인한 시각. null 이면 아직 승인 전 */
+  approvedAt: string | null;
+}
+
+/** 심사 대기·결과 목록의 한 줄 */
+export interface AdminReviewRow {
+  versionIdx: string;
+  gameIdx: string;
+  gameTitle: string;
+  versionNo: number;
+  review: AdminReview;
+  regDt: string;
+}
+
+/** 심사 실행 결과: 이번에 처리한 건수 */
+export interface ReviewRunResult {
+  processed: number;
+}
+
+export interface NoticeItem {
+  noticeIdx: string;
+  type: NoticeType;
+  title: string;
+  body: string;
+  /** 알림이 가리키는 대상(버전 idx 등) */
+  refIdx: string | null;
+  createdAt: string;
+  readAt: string | null;
+}
+
 export interface AdminVersion {
   versionIdx: string;
   gameIdx: string;
@@ -227,6 +284,8 @@ export interface AdminVersion {
   packageType: PackageType;
   controllerSpec: ControllerSpec | null;
   rejectNote: string | null;
+  /** 자동 심사·승인 상태. 접수(confirm) 전에는 null */
+  review: AdminReview | null;
   regDt: string;
   previewUrl: string;
 }

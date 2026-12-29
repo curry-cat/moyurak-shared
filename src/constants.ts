@@ -239,6 +239,38 @@ export const TEXT_LIMIT = {
 export const INQUIRY_TYPE = { EVENT: 'event', PARTNER: 'partner', OTHER: 'other' } as const;
 export type InquiryType = ValueOf<typeof INQUIRY_TYPE>;
 
+/** 자동 심사 진행 상태 (game_review_info.review_status) */
+export const REVIEW_STATUS = {
+  QUEUED: 'queued', // 접수돼서 기다리는 중
+  RUNNING: 'running', // 검사 중
+  PASSED: 'passed', // 차단 항목 없음
+  FAILED: 'failed', // 차단 항목이 하나라도 걸림(최고관리자에게 알림)
+  ERROR: 'error', // 검사 자체가 실패함(파일을 못 읽는 등)
+} as const;
+export type ReviewStatus = ValueOf<typeof REVIEW_STATUS>;
+
+/** 심사 항목의 무게: 차단은 불량 판정, 경고는 승인 화면에 표시만 한다 */
+export const REVIEW_CHECK_LEVEL = { BLOCK: 'block', WARN: 'warn' } as const;
+export type ReviewCheckLevel = ValueOf<typeof REVIEW_CHECK_LEVEL>;
+
+/** 심사 항목 코드 */
+export const REVIEW_CHECK_CODE = {
+  ENTRY_FILE: 'ENTRY_FILE', // 시작 파일(index.html)이 있다
+  EXTERNAL_REQUEST: 'EXTERNAL_REQUEST', // 외부 주소를 불러오지 않는다
+  NAVIGATION_ESCAPE: 'NAVIGATION_ESCAPE', // 상위 창 이동·팝업을 시도하지 않는다
+  MEDIA_API: 'MEDIA_API', // 마이크·카메라를 쓰는 코드가 없다(있으면 경고)
+  MINER_PATTERN: 'MINER_PATTERN', // 채굴 코드로 보이는 패턴이 없다(있으면 경고)
+  DUPLICATE_PACKAGE: 'DUPLICATE_PACKAGE', // 이미 등록된 다른 게임과 같은 파일이 아니다(같으면 경고)
+} as const;
+export type ReviewCheckCode = ValueOf<typeof REVIEW_CHECK_CODE>;
+
+/** 알림 종류 (notice_info.notice_type) */
+export const NOTICE_TYPE = { REVIEW_FAILED: 'review_failed', REVIEW_ERROR: 'review_error' } as const;
+export type NoticeType = ValueOf<typeof NOTICE_TYPE>;
+
+/** 심사 사유·알림 글자 수 */
+export const REVIEW_TEXT_MAX = 500;
+
 export const INQUIRY_STATUS = { NEW: 'new', DOING: 'doing', DONE: 'done' } as const;
 export type InquiryStatus = ValueOf<typeof INQUIRY_STATUS>;
 
